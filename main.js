@@ -1,0 +1,1 @@
+console.log("Seu projeto está pronto para criar.");
