@@ -27,8 +27,8 @@ Site estático (HTML, CSS e JavaScript puro), publicado no GitHub Pages — sem 
 ## Como trocar o WhatsApp
 
 Edite a constante `WHATSAPP_NUMBER` no início do `script.js`
-(código do país + DDD + número, só dígitos). Número atual: `+55 99 8829-7623`,
-o mesmo que já estava configurado na versão anterior do site.
+(código do país + DDD + número, só dígitos). Número atual: `+55 99 98829-7623`,
+confirmado pelo dono em 15/12/2026.
 
 ## Pendente de confirmação do dono
 

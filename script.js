@@ -1,7 +1,7 @@
 // ===== CONFIGURAÇÃO DA JF BARBEARIA =====
 // Número que já estava configurado no site anterior.
 // Para trocar, edite só esta linha (código do país + DDD + número, só dígitos).
-const WHATSAPP_NUMBER = "559988297623";
+const WHATSAPP_NUMBER = "5599988297623";
 
 const waLink = (message) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
