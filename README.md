@@ -11,7 +11,7 @@ Site estático (HTML, CSS e JavaScript puro), publicado no GitHub Pages — sem 
 - Serviços: **corte, barba e sobrancelha** (cada card já leva ao agendamento)
 - Variedades: **Havaianas, bonés, carregadores, fones de ouvido e cintos**, com consulta pelo WhatsApp
 - Galeria de fotos com ampliação ao tocar
-- Atendimento: aberto a partir de terça, com agendamento; botão para pedir a localização
+- Atendimento: aberto a partir de terça, com agendamento; localização no Google Maps (Av. Castelo Branco Ou Castro Alves, Balsas/MA — cadastro "JF Cabeleireiro", a reivindicar/otimizar)
 - Formulário rápido que monta a mensagem de agendamento no WhatsApp
 - Botão flutuante do WhatsApp, menu de celular e animações ao rolar
 
@@ -32,7 +32,7 @@ confirmado pelo dono em 15/12/2026.
 
 ## Pendente de confirmação do dono
 
-- Endereço/localização oficial (hoje o site pede a localização pelo WhatsApp)
+- Reivindicar e otimizar o perfil "JF Cabeleireiro" no Google (nome, fotos, horários, serviços)
 - Horários detalhados de cada dia
 - Preços dos serviços e das variedades
 - Instagram oficial
