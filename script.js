@@ -1,108 +1,93 @@
-// JF Barbearia — interações do site
+// ===== CONFIGURAÇÃO DA JF BARBEARIA =====
+// Número que já estava configurado no site anterior.
+// Para trocar, edite só esta linha (código do país + DDD + número, só dígitos).
 const WHATSAPP_NUMBER = "559988297623";
 
-const WHATSAPP_MESSAGES = {
-  agendamento: "Olá! Vim pelo site da JF Barbearia e gostaria de agendar um horário. Poderia me informar os horários disponíveis?",
-  informacoes: "Olá! Vim pelo site da JF Barbearia e gostaria de saber mais informações sobre os serviços e produtos."
-};
+const waLink = (message) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-function buildWhatsAppUrl(type) {
-  const message = WHATSAPP_MESSAGES[type] || WHATSAPP_MESSAGES.informacoes;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-}
+const openWhatsApp = (message) => window.open(waLink(message), "_blank", "noopener");
 
-document.querySelectorAll("[data-wa]").forEach((element) => {
-  element.href = buildWhatsAppUrl(element.dataset.wa);
-  element.target = "_blank";
-  element.rel = "noopener noreferrer";
+// Menu do celular
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+menuBtn.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
 });
+nav.querySelectorAll("a").forEach((a) =>
+  a.addEventListener("click", () => nav.classList.remove("open"))
+);
 
-// Menu para celular
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
-
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Fechar menu de navegação" : "Abrir menu de navegação");
-    menuToggle.textContent = isOpen ? "×" : "☰";
-  });
-
-  mainNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Abrir menu de navegação");
-      menuToggle.textContent = "☰";
+// Botões de serviço -> pré-seleciona no formulário e desce até ele
+const serviceSelect = document.getElementById("fService");
+document.querySelectorAll("[data-book]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const service = btn.dataset.book;
+    [...serviceSelect.options].forEach((o) => {
+      if (o.value === service || o.text === service) serviceSelect.value = o.value;
     });
-  });
-}
-
-// Filtros da galeria
-const filterButtons = document.querySelectorAll(".filter-btn");
-const galleryItems = document.querySelectorAll(".gallery-item");
-
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    const filter = button.dataset.filter;
-
-    galleryItems.forEach((item) => {
-      item.style.display = (filter === "all" || item.dataset.category === filter) ? "block" : "none";
-    });
+    document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
   });
 });
 
-// Lightbox (ampliação das imagens da galeria)
+// Botões de variedades -> pergunta direta no WhatsApp
+document.querySelectorAll("[data-product]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    openWhatsApp(
+      `Olá! Vim pelo site da JF Barbearia e quero saber mais sobre ${btn.dataset.product}. Pode me passar disponibilidade e valor?`
+    );
+  });
+});
+
+// Botões genéricos de WhatsApp
+document.querySelectorAll("[data-wa]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (btn.dataset.wa === "localizacao") {
+      openWhatsApp("Olá! Vim pelo site da JF Barbearia. Pode me mandar a localização da barbearia?");
+    } else {
+      openWhatsApp("Olá! Vim pelo site da JF Barbearia e quero agendar um horário.");
+    }
+  });
+});
+
+// Formulário de agendamento -> monta a mensagem do WhatsApp
+document.getElementById("bookingForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("fName").value.trim();
+  const service = serviceSelect.value;
+  const day = document.getElementById("fDay").value.trim();
+  const time = document.getElementById("fTime").value.trim();
+
+  let msg = "Olá! Vim pelo site da JF Barbearia e quero agendar um horário.";
+  if (name) msg += `\nNome: ${name}`;
+  msg += `\nServiço: ${service}`;
+  if (day) msg += `\nDia preferido: ${day}`;
+  if (time) msg += `\nHorário preferido: ${time}`;
+  openWhatsApp(msg);
+});
+
+// Galeria ampliada
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightboxImg");
-const lightboxTitle = document.getElementById("lightboxTitle");
-const lightboxTag = document.getElementById("lightboxTag");
-const lightboxClose = document.getElementById("lightboxClose");
-
-function closeLightbox() {
-  if (lightbox) lightbox.classList.remove("open");
-}
-
-galleryItems.forEach((item) => {
+document.querySelectorAll(".g-item").forEach((item) => {
   item.addEventListener("click", () => {
-    if (!lightbox || !lightboxImg) return;
-    lightboxImg.src = item.dataset.src;
-    lightboxImg.alt = item.dataset.title || "Imagem da galeria JF Barbearia";
-    lightboxTitle.textContent = item.dataset.title || "";
-    lightboxTag.textContent = item.dataset.tag || "";
-    lightbox.classList.add("open");
+    lightboxImg.src = item.dataset.full;
+    lightbox.hidden = false;
   });
 });
+const closeLightbox = () => { lightbox.hidden = true; lightboxImg.src = ""; };
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
 
-if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-if (lightbox) {
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) closeLightbox();
-  });
-}
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeLightbox();
-});
+// Animação ao rolar
+const observer = new IntersectionObserver(
+  (entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add("visible"); observer.unobserve(en.target); }
+  }),
+  { threshold: 0.12 }
+);
+document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-// Animações ao rolar a página
-const revealElements = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  revealElements.forEach((element) => observer.observe(element));
-} else {
-  revealElements.forEach((element) => element.classList.add("visible"));
-}
-
-// Ano automático no rodapé
-const yearElement = document.getElementById("year");
-if (yearElement) yearElement.textContent = new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
